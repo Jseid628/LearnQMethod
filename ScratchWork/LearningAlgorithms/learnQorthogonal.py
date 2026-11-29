@@ -46,11 +46,12 @@ def learnQorthogonal(targets, covariates, embedding_dim, n_iterations, reg_Q, re
 
     # Calculate the Omega_t matrices:
     # first, join the targets with the observations
-    total_data = [torch.cat((t, c), dim=1) for t, c in zip(target_vectors, covariate_matrices)]
+    total_data = [torch.cat((t.unsqueeze(1), c), dim=1) for t, c in zip(target_vectors, covariate_matrices)]
     # then, calculate the covariance matrices for each time point.
     omega_list = [torch.cov(tot) for tot in total_data]
-    # find the "negative square roots" of the variance components omega.
-    omega_sqrts = []
+    # now calculate the inverses.
+    OmInv_list = [torch.linalg.inv(om) for om in omega_list]
+    
     
     # --- Define the inner QP once (structure never changes) ---
     if fixed_weights:
@@ -89,8 +90,9 @@ def learnQorthogonal(targets, covariates, embedding_dim, n_iterations, reg_Q, re
             # no regularization with fixed weights and orthogonal Q matrix
             loss = sum(torch.sum((d - YQ @ w_fixed)**2) for d, YQ in zip(target_vectors, YQ_list))
         else:
-            # loss using the optimal w for this Q
-            loss = sum(torch.sum((d - YQ @ w_sol)**2) for d, YQ in zip(target_vectors, YQ_list)) + (lambda_l2_Q * l2_Q)
+            # ORIGINAL LOSS: loss = sum(torch.sum((d - YQ @ w_sol)**2) for d, YQ in zip(target_vectors, YQ_list)) + (lambda_l2_Q * l2_Q)
+            # loss using the optimal w for this Q, weighted by the inverse covariance matrix 
+            loss = sum((d-YQ@w_sol) @ OmInv @ (d-YQ@w_sol)for OmInv, d, YQ in zip(OmInv_list,target_vectors, YQ_list))
 
         # this is where Q is updated
         loss.backward()                 
