@@ -1,9 +1,9 @@
 
-from Helpers.sphere import secular_equation, positive_root, get_SCM
+from Helpers.sphere import positive_root, get_SCM
 import torch
 import numpy as np
 
-def learnQsphere(A,b):
+def LearnQsphere(A,b):
     # compute the rank of A and get its SVD
     R = (torch.linalg.matrix_rank(A)).item()
     U, S, Vh = torch.linalg.svd(A, full_matrices=True)
