@@ -13,7 +13,7 @@ def LearnQsphere(A,b):
     w_hat = get_SCM(A, b)
     # return the squared norm, ie ||x||_2^2
     SCM_norm2 = np.linalg.norm(w_hat, ord=2)**2
-    print("SCM norm2: ", SCM_norm2)
+    
 
     # if the unconstrained optimizer is feasible, use it
     beta_OLS = torch.linalg.lstsq(A, b, rcond=None).solution
