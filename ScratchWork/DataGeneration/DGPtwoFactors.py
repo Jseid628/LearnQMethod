@@ -8,7 +8,7 @@ torch.manual_seed(212)
 K    = 2     # number of factors
 N    = 10    # units (1 treated + N-1 controls)
 T    = 7     # time periods
-S    = 1000   # number of datasets to generate
+S    = 1   # number of datasets to generate
 M    = 10    # number of outcomes
 mu_0 = 1.0   # mean for mu_jk; positive ensures positive within-unit correlation
 # -----------------------------------------------------
@@ -23,7 +23,7 @@ def generate_gamma_true():
 # --------------------- Factors ---------------------
 def generate_factors():
     return rng.normal(0, 1, size=(T, K))                    # (T, K)
-# ----------------------------------------------------
+# ---------------------------------------------------
 
 # --------------------- Loadings ---------------------
 def generate_loadings(M, gamma_true):
