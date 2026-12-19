@@ -6,10 +6,10 @@ torch.manual_seed(212)
 
 # --------------------- Parameters --------------------- #
 K    = 2     # number of factors
-N    = 3    # units (1 treated + N-1 controls)
-T    = 4     # time periods
-S    = 1   # number of datasets to generate
-M    = 7    # number of outcomes
+N    = 10    # units (1 treated + N-1 controls)
+T    = 7     # time periods
+S    = 100   # number of datasets to generate
+M    = 10    # number of outcomes
 mu_0 = 1.0   # mean for mu_jk; positive ensures positive within-unit correlation
 # -----------------------------------------------------
 
