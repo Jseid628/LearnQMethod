@@ -88,11 +88,11 @@ def generate_data(M, gamma_true):
     return reshape_data(generate_outcomes(lambda_treated, Lambda_control, f))
 
 def make_data_dict(S=S, M=M):
-    # gamma* is fixed across all S datasets — the Monte Carlo averages over
-    # draws of loadings and factors, not over different true parameters
-    gamma_true = generate_gamma_true()
-    data_dict  = {s: generate_data(M, gamma_true) for s in range(S)}
-    return data_dict, gamma_true
+    # A new gamma* is drawn for each dataset, so the Monte Carlo averages over
+    # true weights as well as loadings, factors and noise
+    gamma_true_list = torch.stack([generate_gamma_true() for _ in range(S)])   # (S, N-1)
+    data_dict  = {s: generate_data(M, gamma_true_list[s]) for s in range(S)}
+    return data_dict, gamma_true_list
 
 if __name__ == "__main__":
     data_dict, gamma_true = make_data_dict()
